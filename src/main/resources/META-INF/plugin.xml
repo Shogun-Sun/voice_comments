@@ -1,0 +1,65 @@
+<!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN, cannot be changed between the plugin versions. -->
+    <id>shogun.sun.voice_comments</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Voice comments</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+<!--    <vendor url="https://www.yourcompany.com">YourCompany</vendor>-->
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+    <p>A simple plugin for creating voice comments directly in the code editor.</p>
+
+    <h3>What it does:</h3>
+    <ul>
+        <li>Adds recording and playback controls to the selected line of code.</li>
+        <li>Saves audio files in the <code>.idea</code> folder so you can share them via Git.</li>
+        <li>Restores comment icons when you reopen your project.</li>
+    </ul>
+
+    <h3>How to use:</h3>
+    <ol>
+        <li>Right-click on the line of code where you want to add a comment.</li>
+        <li>Select <b>"Record Voice Comment"</b> from the context menu.</li>
+        <li>In the recording window, record your message and click <b>"Insert Comment"</b>.</li>
+    </ol>
+
+    <h3>Work in progress:</h3>
+    <ul>
+        <li>Fix bugs and improve stability.</li>
+        <li>Improve the user interface and icons.</li>
+        <li>Add new features for better code tracking and management.</li>
+    </ul>
+]]></description>
+
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+<!--    <depends>com.intellij.modules.compose</depends>-->
+    <depends>org.jetbrains.kotlin</depends>
+    <depends>com.intellij.modules.compose</depends>
+
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="shogun.sun.voice_comments.lifecycle.VoiceCommentsLoader"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="org.jetbrains.kotlin">
+        <supportsKotlinPluginMode supportsK1="true" supportsK2="true"/>
+    </extensions>
+
+    <actions>
+        <action class="shogun.sun.voice_comments.actions.RecordVoiceCommentAction"
+                id="shogun.sun.voice_comments.actions.RecordVoiceCommentAction"
+                text="Record Voice Comment"
+                description="Open window to record a voice comment">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
